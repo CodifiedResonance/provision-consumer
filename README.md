@@ -13,6 +13,8 @@ Consumer surface for the Provision Network.
 - Live evidence is separated cleanly from `How Provision knows` provenance.
 - Realtime offer/source/evidence updates remain active; authenticated consumers also listen for claim changes.
 
-Database contract: `20260830_provision_network_expansion_04.sql` (already applied to Production).
+Database: the live Supabase project `qaaskvbhssonbktdjdki`, shared with the trader app. The database contract (migrations) lives in [provision-source](https://github.com/CodifiedResonance/provision-source/tree/main/supabase/migrations); this app uses the original contract (`request_claim`, `cancel_claim`, `upsert_demand_signal`, `cancel_demand_signal`, `current_offers`, `public_evidence`).
 
-Deploy all files at repo root on GitHub Pages. Add the deployed consumer URL to Supabase Authentication redirect URLs before testing magic-link claims/demand.
+The Supabase library is bundled in `vendor/` and cached by the service worker, so the app opens without a network connection.
+
+Deploy all files at repo root on GitHub Pages. Supabase → Authentication → URL configuration must list `https://codifiedresonance.github.io/provision-consumer/**` under Redirect URLs for magic-link sign-in.

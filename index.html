@@ -636,13 +636,13 @@
   }
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./vendor/supabase-js-2.120.0.js"></script>
   <script>
   (() => {
     'use strict';
 
-    const SUPABASE_URL='https://aumcpvepxeytfiqhsmwf.supabase.co';
-    const SUPABASE_KEY='sb_publishable_nwtiv-Qi5tdIZ-cVDRI7BQ_-lzY8paJ';
+    const SUPABASE_URL='https://qaaskvbhssonbktdjdki.supabase.co';
+    const SUPABASE_KEY='sb_publishable_G-7Q6e-hOZhCBCC_IAdalA_82nbYVjB';
     const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     let consumerSession=null;
     let consumerClaims=new Map(), consumerDemandSignals=[], publicEvidenceByEvent=new Map(), networkFoods=[];
@@ -1282,7 +1282,7 @@
     subscribeLiveProvision();
 
     window.PROVISION_API = {
-      version:'5.0.0-network-expansion',
+      version:'5.1.0-live-database',
       query:(food=state.food,mode=state.mode)=>{const oldF=state.food,oldM=state.mode;state.food=FOOD[food]?food:oldF;state.mode=['fresh','oneTrip','value','local'].includes(mode)?mode:oldM;const result=snapshot();state.food=oldF;state.mode=oldM;return result;},
       snapshot,
       refreshLive:()=>loadLiveProvision(true),
